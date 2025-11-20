@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Employee Extension Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .preview-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 60px;
+        }
+
+        .extension-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .browser-mockup {
+            flex: 1;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .browser-bar {
+            background: #e0e0e0;
+            height: 32px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red {
+            background: #ff5f56;
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+
+        .dot-green {
+            background: #27c93f;
+        }
+
+        .extension-frame {
+            background: white;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 400px;
+            height: 600px;
+            border: none;
+            display: block;
+        }
+
+        .info-section {
+            flex: 1;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .install-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .install-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .tech-stack {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .tech-stack h3 {
+            color: #333;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 968px) {
+            .extension-preview {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="preview-container">
+        <h1>🚀 AI Employee Browser Extension</h1>
+        <p class="subtitle">Your intelligent assistant, now in your browser</p>
+
+        <div class="extension-preview">
+            <div class="browser-mockup">
+                <div class="browser-bar">
+                    <div class="browser-dot dot-red"></div>
+                    <div class="browser-dot dot-yellow"></div>
+                    <div class="browser-dot dot-green"></div>
+                </div>
+                <div class="extension-frame">
+                    <iframe src="popup.html"></iframe>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2 style="color: #333; margin-bottom: 20px; font-size: 32px;">Features</h2>
+
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <span><strong>Premium Design</strong> - Beautiful dark theme with gradients</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">💬</div>
+                        <span><strong>Real-time Chat</strong> - Instant AI responses</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">💾</div>
+                        <span><strong>Auto-save</strong> - Never lose your conversation</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <span><strong>Quick Actions</strong> - Pre-built suggestion chips</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <span><strong>Privacy First</strong> - All data stored locally</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <span><strong>Works Everywhere</strong> - Chrome, Edge, Brave</span>
+                    </li>
+                </ul>
+
+                <a href="INSTALL.md" class="install-button">📖 View Installation Guide</a>
+
+                <div class="tech-stack">
+                    <h3>Built With</h3>
+                    <div class="tech-badges">
+                        <span class="badge">Manifest V3</span>
+                        <span class="badge">Vanilla JavaScript</span>
+                        <span class="badge">Modern CSS</span>
+                        <span class="badge">Next.js API</span>
+                        <span class="badge">Chrome Extensions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

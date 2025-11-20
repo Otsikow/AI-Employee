@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model BusinessConfig {
+  id            String   @id @default(cuid())
+  name          String
+  industry      String
+  tone          String
+  knowledgeBase String
+  googleAccessToken String?
+  googleRefreshToken String?
+  googleCalendarId String?
+  googleSheetId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Service {
+  id        String   @id @default(cuid())
+  name      String
+  duration  Int
+  price     Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Appointment {
+  id            String   @id @default(cuid())
+  customerName  String
+  customerPhone String
+  serviceId     String
+  date          DateTime
+  status        String   @default("confirmed") // confirmed, pending, cancelled
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
